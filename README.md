@@ -1,97 +1,147 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# LeadsApp 📋
 
-# Getting Started
+A React Native mobile app built with **React Native CLI** for managing real estate leads. Features a login screen and a lead management dashboard.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 📱 Screens
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+### Login Screen
+- Email / password login form
+- Show/hide password toggle
+- Remember me checkbox
+- Forgot password link
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Manage Leads Screen
+- Searchable list of leads
+- Lead cards with status badges (Call Later, In Progress)
+- One-tap **Call**, **WhatsApp**, and **View** actions
+- View all leads & Multiple assign buttons
 
-```sh
-# Using npm
+---
+
+## 🛠 Tech Stack
+
+- [React Native CLI](https://reactnative.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [@react-navigation/native](https://reactnavigation.org/)
+- [@react-navigation/native-stack](https://reactnavigation.org/docs/native-stack-navigator/)
+
+---
+
+## ✅ Prerequisites
+
+Make sure you have the following installed before running the project:
+
+| Tool | Version | Link |
+|------|---------|------|
+| Node.js | v18 or above | [nodejs.org](https://nodejs.org) |
+| JDK | 17 | `winget install Microsoft.OpenJDK.17` |
+| Android Studio | Latest | [developer.android.com/studio](https://developer.android.com/studio) |
+| React Native CLI | Latest | `npm install -g react-native-cli` |
+
+---
+
+## ⚙️ Environment Setup
+
+### 1. Set ANDROID_HOME
+Add this to your **System Environment Variables**:
+```
+ANDROID_HOME = C:\Users\<your-username>\AppData\Local\Android\Sdk
+```
+
+### 2. Add to PATH
+```
+%ANDROID_HOME%\platform-tools
+%ANDROID_HOME%\emulator
+%ANDROID_HOME%\tools
+%ANDROID_HOME%\tools\bin
+```
+
+> Restart your PC after setting environment variables.
+
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repo
+```bash
+git clone https://github.com/Radhika-Babar/LeadsApp.git
+cd LeadsApp
+```
+
+### 2. Install dependencies
+```bash
+npm install
+npm install @react-navigation/native @react-navigation/native-stack react-native-screens react-native-safe-area-context
+```
+
+### 3. Start the Metro bundler
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+### 4. Run on Android (in a new terminal)
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+> Make sure your Android Emulator is running or a real device is connected via USB with USB Debugging enabled.
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+---
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+## 📁 Project Structure
 
-```sh
-bundle install
+```
+LeadsApp/
+├── src/
+│   └── screens/
+│       ├── LoginScreen.tsx         # Login screen
+│       └── ManageLeadsScreen.tsx   # Manage Leads screen
+├── App.tsx                         # Root navigation setup
+├── android/                        # Android native code
+├── ios/                            # iOS native code
+├── .gitignore
+├── app.json
+├── babel.config.js
+├── tsconfig.json
+└── package.json
 ```
 
-Then, and every time you update your native dependencies, run:
+---
 
-```sh
-bundle exec pod install
+## 📲 Running on a Real Android Phone
+
+1. Go to **Settings → About Phone**
+2. Tap **Build Number** 7 times to enable Developer Options
+3. Go to **Settings → Developer Options**
+4. Enable **USB Debugging**
+5. Connect phone via USB and allow the prompt
+6. Run:
+```bash
+npm run android
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
 
-```sh
-# Using npm
-npm run ios
+## 🐛 Common Issues & Fixes
 
-# OR using Yarn
-yarn ios
-```
+| Error | Fix |
+|-------|-----|
+| `ANDROID_HOME not set` | Restart PC after setting env variables |
+| `SDK not found` | Check SDK path in Android Studio → SDK Manager |
+| `Metro not started` | Run `npm start` first in a separate terminal |
+| `Build failed` | Run `cd android && gradlew clean` then retry |
+| Emulator slow | Enable Hardware Acceleration in BIOS |
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 🔗 GitHub
 
-## Step 3: Modify your app
+[github.com/Radhika-Babar/LeadsApp](https://github.com/Radhika-Babar/LeadsApp)
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 📄 License
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+MIT
